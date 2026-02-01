@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Creches - Intranet Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+
+
+</head>
+
+<body>
+
+    <!--Navbar Section Start-->
+    <header>
+        <nav class="top-navbar">
+            <div class="d-flex flex-row">
+                <button class="hamburger-btn" onclick="toggleSideNav()"><i class="fas fa-bars"></i></button>
+                <img src="./assets/logo-image.jpg" class="logo-image" alt="logo-image" loading="lazy">
+            </div>
+
+            <div class="d-flex flex-row justify-content-between">
+                <div class="d-lg-block d-none">
+                    <div class="search-area">
+                        <input type="text" placeholder="Search Entire Portal" id="globalSearch" oninput="handleGlobalSearch(this.value)">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                    </div>
+                </div>
+
+                <div class="d-lg-none d-block">
+                    <div class="search-area">
+                        <span class="search-icon"><i class="fas fa-search"></i></span>
+                    </div>
+                </div>
+
+
+                <div class="user-area" style="position:relative;">
+                    <div class="user-icon" onclick="toggleUserDropdown()" style="cursor:pointer;"><i class="fa-regular fa-user"></i></div>
+                    <div class="user-info">Welcome
+                        <br><strong>R.Karthikeyan</strong>
+                    </div>
+                    <span onclick="toggleUserDropdown()"><i class="fas fa-caret-down"></i></span>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#"><i class="fas fa-bell"></i> Notifications</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!--Navbar Section End-->
+
+    <!--Sidebar Section Start-->
+    <div class="side-nav-overlay" id="sideNavOverlay" onclick="toggleSideNav()"></div>
+    <aside class="side-nav pt-4" id="sideNav">
+        <a href="#" class="side-nav-item active" onclick="setActiveNav(this)">
+            <div class="nav-icon"><i class="fas fa-home"></i></div>
+            <div class="nav-label">Home</div>
+        </a>
+        <a href="#" class="side-nav-item" onclick="setActiveNav(this)">
+            <div class="nav-icon"><i class="fa-regular fa-building"></i></div>
+            <div class="nav-label">About MC</div>
+        </a>
+        <a href="#" class="side-nav-item" onclick="setActiveNav(this)">
+            <div class="nav-icon"><i class="fa-solid fa-ticket"></i></div>
+            <div class="nav-label">Ticketing</div>
+        </a>
+        <a href="#" class="side-nav-item" onclick="setActiveNav(this)">
+            <div class="nav-icon"><i class="fas fa-file-alt"></i></div>
+            <div class="nav-label">MOM</div>
+        </a>
+        <a href="#" class="side-nav-item" onclick="setActiveNav(this)">
+            <div class="nav-icon"><i class="fas fa-question-circle"></i></div>
+            <div class="nav-label">FAQ's</div>
+        </a>
+        <a href="#" class="side-nav-item" onclick="setActiveNav(this)">
+            <div class="nav-icon"><i class="fas fa-chart-bar"></i></div>
+            <div class="nav-label">Survey</div>
+        </a>
+    </aside>
+    <!--Sidebar Section End-->
+
+    <!--Main-Content Section Start-->
+    <main class="main-content">
+
+        <!-- Welcome Banner Section Start -->
+        <div class="welcome-banner">
+            <div class="welcome-text">Hi, Karthikeyan ! Welcome to Our Intranet Portal</div>
+        </div>
+        <!-- Welcome Banner Section End -->
+
+
+        <div class="portal-body">
+
+
+            <div class="portal-left">
+
+                <div class="row">
+                    <!--Card Section Start-->
+                    <div class="col-12 col-lg-4 mb-3">
+                        <section class="quick-access-grid">
+                            <div class="quick-card card-yellow" onclick="quickCardClick('Application')">
+                                <img src="./assets/application.png" class="quick-card-image" alt="application-image" loading="lazy">
+                                <div class="qc-label">Application</div>
+                            </div>
+                            <div class="quick-card card-green" onclick="quickCardClick('Employee Directory')">
+                                <img src="./assets/employee.png" class="quick-card-image" alt="employee-image" loading="lazy">
+                                <div class="qc-label">Employee Directory</div>
+                            </div>
+                            <div class="quick-card card-pink" onclick="quickCardClick('Tweet Corner')">
+                                <img src="./assets/tweet.png" class="quick-card-image" alt="tweet-image" loading="lazy">
+                                <div class="qc-label">Tweet Corner</div>
+                            </div>
+                            <div class="quick-card card-green" onclick="quickCardClick('Employee Directory')">
+                                <img src="./assets/dashboard.png" class="quick-card-image" alt="dashboard-image" loading="lazy">
+                                <div class="qc-label">Dashboard</div>
+                            </div>
+                            <div class="quick-card card-pink" onclick="quickCardClick('Tweet Corner')">
+                                <img src="./assets/calendar.png" class="quick-card-image" alt="calendar-image" loading="lazy">
+                                <div class="qc-label">Holiday Calendar</div>
+                            </div>
+                            <div class="quick-card card-blue" onclick="quickCardClick('Tweet Corner')">
+                                <img src="./assets/events.png" class="quick-card-image" alt="events-image" loading="lazy">
+                                <div class="qc-label">MC Events Calendar</div>
+                            </div>
+                            <div class="quick-card card-blue" onclick="quickCardClick('Tweet Corner')">
+                                <img src="./assets/ideas.png" class="quick-card-image" alt="ideas-image" loading="lazy">
+                                <div class="qc-label">Ideas</div>
+                            </div>
+                            <div class="quick-card card-green" onclick="quickCardClick('Employee Directory')">
+                                <img src="./assets/survey.png" class="quick-card-image" alt="survey-image" loading="lazy">
+                                <div class="qc-label">Survey</div>
+                            </div>
+                            <div class="quick-card card-blue" onclick="quickCardClick('Tweet Corner')">
+                                <img src="./assets/cake.png" class="quick-card-image" alt="cake-image" loading="lazy">
+                                <div class="qc-label">Birthdays</div>
+                            </div>
+                        </section>
+                    </div>
+                    <!--Card Section End-->
+
+
+
+                    <!--Task Section Start-->
+                    <div class="col-12 col-lg-5 mb-3">
+                        <section class="section-card">
+                            <div class="section-header d-flex flex-row justify-content-between flex-wrap">
+                                <h5>My Tasks</h5>
+                                <button class="btn-export" onclick="openModal('export')">Export</button>
+                            </div>
+                            <div class="task-item" onclick="taskClick(this)">
+                                <div class="task-title">Update ECD training content for workers and partners</div>
+                                <div class="task-desc">Revise ECD training modules and schedules.</div>
+                                <div class="task-meta">
+                                    <span class="tag-mom">MOM</span>
+                                    <span class="meta-date"><i class="fas fa-calendar-alt"></i> DUE DATE: JANUARY 10 2026</span>
+                                    <span class="tag-pending">Pending</span>
+                                </div>
+                            </div>
+                            <div class="task-item" onclick="taskClick(this)">
+                                <div class="task-title">Consolidate latest annual reports, publications</div>
+                                <div class="task-desc">Vivamus tincidunt id turpis at dictum. Vivamus orci risus,</div>
+                                <div class="task-meta">
+                                    <span class="tag-mom">MOM</span>
+                                    <span class="meta-date"><i class="fas fa-calendar-alt"></i> DUE DATE: JANUARY 10 2026</span>
+                                    <span class="tag-pending">Pending</span>
+                                </div>
+                            </div>
+                            <div class="task-item" onclick="taskClick(this)">
+                                <div class="task-title">Conduct accessibility audit for WCAG compliance</div>
+                                <div class="task-desc">Suspendisse rhoncus orci vel odio ornare, non viverra</div>
+                                <div class="task-meta">
+                                    <span class="tag-mom">MOM</span>
+                                    <span class="meta-date"><i class="fas fa-calendar-alt"></i> DUE DATE: JANUARY 10 2026</span>
+                                    <span class="tag-pending">Pending</span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <!--Task Section End-->
+
+
+                    <!--Calendar Section Start-->
+                    <div class="col-12 col-lg-3 mb-3">
+                        <section class="section-card" style="margin-bottom:16px;">
+                            <div class="section-header d-flex flex-row justify-content-between flex-wrap">
+                                <h5>My Calendar</h5>
+                                <button class="btn-add-event" onclick="openModal('event')">Add Event</button>
+                            </div>
+                            <div class="calendar-nav">
+                                <button class="cal-arrow" onclick="changeMonth(-1)"><i class="fa-solid fa-arrow-left"></i></button>
+                                <span class="cal-month" id="calMonth">January 2026</span>
+                                <button class="cal-arrow" onclick="changeMonth(1)"><i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                            <div class="calendar-grid">
+                                <table id="calendarTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Mon</th>
+                                            <th>Tue</th>
+                                            <th>Wed</th>
+                                            <th>Thu</th>
+                                            <th>Fri</th>
+                                            <th>Sat</th>
+                                            <th>Sun</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="calendarBody">
+
+                                    </tbody>
+                                </table>
+
+                                <div id="calendarTooltip" class="calendar-tooltip" style="display:none;">
+                                    <div class="tooltip-title">Agile & Scrum Fundamentals</div>
+                                    <div class="tooltip-time">January 15 2026 - 10:00 - 12:00 PM</div>
+                                </div>
+
+                            </div>
+                        </section>
+                    </div>
+                    <!--Calendar Section End-->
+                </div>
+
+
+
+
+                <div class="row">
+                    <!--News Feed Section Start-->
+                    <div class="col-12 col-lg-8 mb-3">
+                        <section class="section-card">
+                            <div class="section-header d-flex flex-row justify-content-between flex-wrap">
+                                <h5>News Feed</h5>
+                                <button class="btn-view-all" onclick="alert('Viewing all news...')">ALL NEWS</button>
+                            </div>
+                            <div class="news-tabs">
+                                <div class="news-tab active" onclick="switchNewsTab(this)">Latest News</div>
+                                <div class="news-tab" onclick="switchNewsTab(this)">Latest Events</div>
+                                <div class="news-tab" onclick="switchNewsTab(this)">Updates & Announcements</div>
+                            </div>
+                            <div class="news-feed-list" id="newsFeedList">
+                                <div class="news-item" onclick="newsClick(this)">
+                                    <div class="news-date">
+                                        <div class="nd-mon">JAN</div>
+                                        <div class="nd-day">25</div>
+                                        <div class="nd-year">2026</div>
+                                    </div>
+                                    <div class="news-content">
+                                        <div class="news-title">Mobile Creches Strengthens Access to Quality Early Childhood Care for Children of Migrant …</div>
+                                        <div class="news-desc">Mobile Creches continues its efforts to ensure that children of migrant and informal sector workers have access to safe, nurturing, and development-focused childcare services....</div>
+                                    </div>
+                                </div>
+                                <div class="news-item" onclick="newsClick(this)">
+                                    <div class="news-date">
+                                        <div class="nd-mon">JAN</div>
+                                        <div class="nd-day">14</div>
+                                        <div class="nd-year">2026</div>
+                                    </div>
+                                    <div class="news-content">
+                                        <div class="news-title">Empowering Marginalised Women Through Structured Training and Skill Development in Childcare...</div>
+                                        <div class="news-desc">Through structured training programmes, Mobile Creches equips women from marginalised backgrounds with essential childcare and early learning skills.</div>
+                                    </div>
+                                </div>
+                                <div class="news-item" onclick="newsClick(this)">
+                                    <div class="news-date">
+                                        <div class="nd-mon">JAN</div>
+                                        <div class="nd-day">02</div>
+                                        <div class="nd-year">2026</div>
+                                    </div>
+                                    <div class="news-content">
+                                        <div class="news-title">Promoting Holistic Early Childhood Development Through Integrated Health, Nutrition...</div>
+                                        <div class="news-desc">Mobile Creches adopts a holistic approach to early childhood development by integrating nutrition, healthcare, early stimulation, and play-based learning. Regular health check-ups, nutritious meals,...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <!--News Feed Section End-->
+
+
+
+                    <!--Knowledge Management Section Start-->
+                    <div class="col-12 col-lg-4 mb-3">
+                        <section class="section-card">
+                            <div class="section-header d-flex flex-row justify-content-between flex-wrap">
+                                <h5>Knowledge Management</h5>
+                                <button class="btn-view-all" onclick="alert('Viewing all knowledge resources...')">VIEW ALL</button>
+                            </div>
+                            <div class="km-item" onclick="kmClick(this)">
+                                <img src="./assets/pdf.png" class="pdf-image" class="pdf-image" alt="pdf-image" loading="lazy">
+                                <div class="km-content">
+                                    <div class="km-title">Early Learning Activity Toolkit Released for Field Teams</div>
+                                    <div class="km-date"><i class="fas fa-calendar-alt"></i> JANUARY 10 2026</div>
+                                </div>
+                                <div class="km-actions">
+                                    <div class="km-btn" title="View"><i class="fas fa-eye"></i></div>
+                                    <div class="km-btn" title="Download"><i class="fas fa-download"></i></div>
+                                </div>
+                            </div>
+                            <div class="km-item" onclick="kmClick(this)">
+                                <img src="./assets/doc.png" class="pdf-image" class="pdf-image" alt="pdf-image" loading="lazy">
+                                <div class="km-content">
+                                    <div class="km-title">Program Quality Checklist Updated With Safety Enhancements.docx</div>
+                                    <div class="km-date"><i class="fas fa-calendar-alt"></i> JANUARY 10 2026</div>
+                                </div>
+                                <div class="km-actions">
+                                    <div class="km-btn" title="View"><i class="fas fa-eye"></i></div>
+                                    <div class="km-btn" title="Download"><i class="fas fa-download"></i></div>
+                                </div>
+                            </div>
+                            <div class="km-item" onclick="kmClick(this)">
+                                <img src="./assets/excel.png" class="pdf-image" class="pdf-image" alt="pdf-image" loading="lazy">
+                                <div class="km-content">
+                                    <div class="km-title">Resource Pack Added: Nutrition & Health Monitoring Guidelines</div>
+                                    <div class="km-date"><i class="fas fa-calendar-alt"></i> JANUARY 10 2026</div>
+                                </div>
+                                <div class="km-actions">
+                                    <div class="km-btn" title="View"><i class="fas fa-eye"></i></div>
+                                    <div class="km-btn" title="Download"><i class="fas fa-download"></i></div>
+                                </div>
+                            </div>
+                            <div class="km-item" onclick="kmClick(this)">
+                                <img src="./assets/pdf.png" class="pdf-image" class="pdf-image" alt="pdf-image" loading="lazy">
+                                <div class="km-content">
+                                    <div class="km-title">Early Learning Activity Toolkit Released for Field Teams</div>
+                                    <div class="km-date"><i class="fas fa-calendar-alt"></i> JANUARY 10 2026</div>
+                                </div>
+                                <div class="km-actions">
+                                    <div class="km-btn" title="View"><i class="fas fa-eye"></i></div>
+                                    <div class="km-btn" title="Download"><i class="fas fa-download"></i></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <!--Knowledge Management Section End-->
+                </div>
+
+
+
+
+
+
+
+                <!-- Department Resource Hub Section Start -->
+                <section class="section-card">
+                    <div class="section-header">
+                        <div class="d-flex flex-row justify-content-between flex-wrap">
+                            <h5 class="pt-3">Department Resource Hub</h5>
+                            <div class="dept-search-bar">
+                                <input type="text" class="search-input-dept" placeholder="Search by Document" oninput="filterDocs(this.value)">
+                                <input type="text" class="search-input-dept" placeholder="Search by tags">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dept-hub-body">
+                        <div class="dept-list">
+                            <div class="dept-list-item active" onclick="switchDept(this, 'hr')">Human Resources</div>
+                            <div class="dept-list-item" onclick="switchDept(this, 'ops')">Program Operations</div>
+                            <div class="dept-list-item" onclick="switchDept(this, 'hs')">Health & Safety</div>
+                            <div class="dept-list-item" onclick="switchDept(this, 'fin')">Finance & Accounts</div>
+                            <div class="dept-list-item" onclick="switchDept(this, 'csr')">CSR & Community</div>
+                        </div>
+                        <div class="dept-docs-grid" id="deptDocsGrid">
+                            <!-- Docs injected by JS -->
+                        </div>
+                    </div>
+                </section>
+                <!-- Department Resource Hub Section End -->
+
+
+                <div class="row">
+                    <!-- Gallery Section Start -->
+                    <div class="col-12 col-lg-8 mb-3">
+                        <div class="section-card">
+                            <div class="gallery-header-row">
+                                <h5>Photo and Video Gallery</h5>
+                                <div>
+                                    <div class="gallery-search">
+                                        <input type="text" placeholder="Search by tags">
+                                        <button class="btn-view-all" onclick="alert('Viewing all gallery...')">VIEW ALL</button>
+                                        <div class="gallery-dots">
+                                            <span class="active" onclick="switchDot(this, 0)"></span>
+                                            <span onclick="switchDot(this, 1)"></span>
+                                            <span onclick="switchDot(this, 2)"></span>
+                                            <span onclick="switchDot(this, 3)"></span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="gallery-row">
+                                <div class="photo-card">
+                                    <div class="d-flex flex-row justify-content-center">
+                                        <div class="card-image">
+                                            <img src="./assets/children.avif" alt="Work Anniversary">
+                                        </div>
+                                    </div>
+
+                                    <div class="card-content">
+                                        <h3>Work Anniversaries</h3>
+                                        <p>125 PHOTOS</p>
+                                    </div>
+                                </div>
+
+
+                                <div class="photo-card">
+                                    <div class="d-flex flex-row justify-content-center">
+                                        <div class="card-image">
+                                            <img src="./assets/family.avif" alt="Work Anniversary">
+                                        </div>
+                                    </div>
+
+                                    <div class="card-content">
+                                        <h3>Events & Celebrations</h3>
+                                        <p>221 PHOTOS</p>
+                                    </div>
+                                </div>
+
+
+                                <div class="photo-card">
+                                    <div class="d-flex flex-row justify-content-center">
+                                        <div class="card-image">
+                                            <img src="./assets/community.avif" alt="Work Anniversary">
+                                        </div>
+                                    </div>
+
+                                    <div class="card-content">
+                                        <h3>People & Milestones</h3>
+                                        <p>98 PHOTOS</p>
+                                    </div>
+                                </div>
+
+                                <div class="photo-card">
+                                    <div class="d-flex flex-row justify-content-center">
+                                        <div class="card-image">
+                                            <img src="./assets/child.avif" alt="Work Anniversary">
+                                        </div>
+                                    </div>
+
+                                    <div class="card-content">
+                                        <h3>Achievements & Recognition</h3>
+                                        <p>12 PHOTOS</p>
+                                    </div>
+                                </div>
+
+                                <div class="photo-card">
+                                    <div class="d-flex flex-row justify-content-center">
+                                        <div class="card-image">
+                                            <img src="./assets/children.avif" alt="Work Anniversary">
+                                        </div>
+                                    </div>
+
+                                    <div class="card-content">
+                                        <h3>Life at <br> Workplace</h3>
+                                        <p>89 PHOTOS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Gallery Section End -->
+
+
+                    <!-- Social Links Section Start -->
+                    <div class="col-12 col-lg-4 mb-3">
+
+                        <div class="social-card d-flex flex-column justify-content-center">
+                            <h6>Social Links</h6>
+                            <p>Stay connected with us across
+                                <br> our social platforms.
+                            </p>
+                            <div class="social-icons">
+                                <a href="#">
+                                    <div class="social-icon-bg-container d-flex flex-column justify-content-center">
+                                        <div class="d-flex flex-row justify-content-center">
+                                            <img src="./assets/facebook.png" class="social-image" alt="social-image" loading="lazy">
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="#">
+                                    <div class="social-icon-bg-container d-flex flex-column justify-content-center">
+                                        <div class="d-flex flex-row justify-content-center">
+                                            <img src="./assets/twitter.png" class="social-image01" alt="social-image" loading="lazy">
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="#">
+                                    <div class="social-icon-bg-container d-flex flex-column justify-content-center">
+                                        <div class="d-flex flex-row justify-content-center">
+                                            <img src="./assets/linkedin.png" class="social-image" alt="social-image" loading="lazy">
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="#">
+                                    <div class="social-icon-bg-container d-flex flex-column justify-content-center">
+                                        <div class="d-flex flex-row justify-content-center">
+                                            <img src="./assets/instagram.png" class="social-image" alt="social-image" loading="lazy">
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="#">
+                                    <div class="social-icon-bg-container d-flex flex-column justify-content-center">
+                                        <div class="d-flex flex-row justify-content-center">
+                                            <img src="./assets/whatsapp.png" class="social-image" alt="social-image" loading="lazy">
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <a href="#">
+                                    <div class="social-icon-bg-container d-flex flex-column justify-content-center">
+                                        <div class="d-flex flex-row justify-content-center">
+                                            <img src="./assets/youtube.png" class="social-image" alt="social-image" loading="lazy">
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Social Links Section End -->
+                </div>
+
+
+
+
+
+
+                <!-- Footer Section Start -->
+                <footer class="portal-footer">
+                    <div class="row">
+                        <div class="col-12 col-lg-4 mb-3">
+                            <h6 class="footer-heading">About Us</h6>
+                            <p class="footer-paragraph">Mobile Creches was conceptualized during the planning of the Gandhi Centenary celebrations on March 14, 1969. Initially known as Kasturba Shishu Vihar, it started as a small project at Rajghat amidst the chaos of the worksite.
+                                Meera Mahadevan led the initiative, and Devika Singh joined a few months later.</p>
+                            <button class="read-more">READ MORE</button>
+                        </div>
+
+                        <div class="col-12 col-lg-4 mb-3">
+                            <h6 class="footer-heading">Qucik Links</h6>
+                            <p class="footer-list"><a href="#"><i class="fa-solid fa-caret-right me-2"></i></a> Application</p>
+                            <p class="footer-list"><a href="#"><i class="fa-solid fa-caret-right me-2"></i></a> Employee Directory</p>
+                            <p class="footer-list"><a href="#"><i class="fa-solid fa-caret-right me-2"></i></a> Tweet Corner</p>
+                            <p class="footer-list"><a href="#"><i class="fa-solid fa-caret-right me-2"></i></a> Dashboard</p>
+                            <p class="footer-list"><a href="#"><i class="fa-solid fa-caret-right me-2"></i></a> Holiday Calendar</p>
+                            <p class="footer-list"><a href="#"><i class="fa-solid fa-caret-right me-2"></i></a> Ideas</p>
+                            <p class="footer-list"><a href="#"><i class="fa-solid fa-caret-right me-2"></i></a> Survey</p>
+                        </div>
+
+                        <div class="col-12 col-lg-4 mb-3">
+                            <h6 class="footer-heading">Contact Info</h6>
+                            <p class="footer-list-01"><a href="#"><i class="fa-solid fa-location-dot me-2"></i></a> DIZ Area, Raja Bazaar, Sector IV, New Delhi 110001,
+                                <br> India
+                            </p>
+                            <p class="footer-list-01"><a href="#"><i class="fa-solid fa-phone me-2"></i></a> +91-11-23347635, 23347281</p>
+                            <p class="footer-list-01"><a href="#"><i class="fa-solid fa-map-location-dot me-2"></i></a> Google Map Link for National Office</p>
+                            <p class="footer-list-01"><a href="#"><i class="fa-solid fa-globe me-2"></i></a> https://www.mobilecreches.org/</p>
+
+                        </div>
+                    </div>
+                </footer>
+
+                <div class="bottom-footer pt-3 pb-2">
+                    <div class="container-fluid">
+                        <p class="copyright-paragraph">© 2026 Mobile Creches.. All Rights Reserved</p>
+                    </div>
+                </div>
+                <!-- Footer Section End -->
+                 </div>
+          </div>
+</main>
+
+
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box" style="position:relative;">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div id="modalExport">
+                <h5>Export Tasks</h5>
+                <select class="form-control">
+                    <option>Export as PDF</option>
+                    <option>Export as Excel</option>
+                    <option>Export as CSV</option>
+                </select>
+                <select class="form-control">
+                    <option>All Tasks</option>
+                    <option>Pending Tasks</option>
+                    <option>Completed Tasks</option>
+                </select>
+                <button class="btn-modal-submit" onclick="closeModal(); showToast('Tasks exported successfully!')">Export</button>
+                <button class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+            </div>
+            <div id="modalEvent" style="display:none;">
+                <h5>Add New Event</h5>
+                <input type="text" class="form-control" placeholder="Event Title">
+                <input type="text" class="form-control" placeholder="Date (DD/MM/YYYY)">
+                <input type="text" class="form-control" placeholder="Time (e.g. 10:00 AM)">
+                <input type="text" class="form-control" placeholder="Description">
+                <button class="btn-modal-submit" onclick="closeModal(); showToast('Event added successfully!')">Add Event</button>
+                <button class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="toastContainer" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:3000;"></div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
